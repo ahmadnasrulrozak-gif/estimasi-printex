@@ -147,16 +147,7 @@ async function syncCloudState(){
   localStorage.setItem('prx_estimates',JSON.stringify(merged));
   if(unimported.length)lekNotice(unimported.length+' estimasi belum terkirim. Salinan lokal tetap disimpan dan akan dicoba lagi saat sinkronisasi berikutnya.');
   if(conflicts.length)lekNotice(conflicts.length+' estimasi lokal memiliki nomor yang sama dengan data server. Salinan lokal aman disimpan di browser untuk ditinjau.');
-  const {data:remoteCatalog,error:catalogError}=await supabaseClient.from('price_catalog').select('category,name,price,unit,is_active').eq('is_active',true).order('category').order('name');
-  if(catalogError)throw catalogError;
-  if(!remoteCatalog?.length){
-    const seed=(catalog||[]).map(({category,name,price,unit})=>({category,name,price,unit,is_active:true}));
-    if(seed.length){const {error}=await supabaseClient.from('price_catalog').upsert(seed,{onConflict:'category,name'});if(error)throw error;}
-  }else{
-    const have=new Set(remoteCatalog.map(x=>x.category+'\u0000'+x.name));
-    const extras=(catalog||[]).filter(x=>!have.has(x.category+'\u0000'+x.name)).map(({category,name,price,unit})=>({category,name,price,unit,is_active:true}));
-    if(extras.length){const {error}=await supabaseClient.from('price_catalog').upsert(extras,{onConflict:'category,name'});if(error)throw error;}
-  }
+  // Login reads the shared catalog; local defaults must never be uploaded here.
   const {data:catalogRows,error:catalogReloadError}=await supabaseClient.from('price_catalog').select('category,name,price,unit').eq('is_active',true).order('category').order('name');
   if(catalogReloadError)throw catalogReloadError;
   catalog=(catalogRows||[]).map(x=>({category:x.category,name:x.name,price:Number(x.price),unit:x.unit}));
