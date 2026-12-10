@@ -29,7 +29,7 @@ main{max-width:1800px;margin:24px auto;padding:0 18px}.tabs{display:flex;gap:8px
 body{background:#fff;font-size:11px;position:relative;color:#111}#quotePage{position:relative}#quotePage>*{position:relative;z-index:1}header,.tabs,.no-print,#quotePage .leftcol,#catalogPage,#savedPage,.foot{display:none!important}main{margin:0;max-width:none;padding:0}.layout{display:block}.panel{box-shadow:none;border:0;padding:0;margin:0 0 10px}.summary{position:static;width:100%;display:block!important}.printonly{display:block!important}.invoice-meta{display:grid!important}.summary .actions,.summary .field,.hint{display:none!important}#quotePage{display:block!important}.layout>.rightcol{width:100%}.summaryhead{border-bottom:2px solid #222;padding:0 0 10px;margin-bottom:12px}.summaryhead h2{font-size:15px}.totalrow{padding:8px 0;border-bottom:1px solid #ddd}.totalrow.big{font-size:16px;padding:12px 0}.totalrow.big strong{color:#111;font-size:21px}.totalrow.dp{background:#fff;border:0;border-bottom:1px solid #ddd;color:#111}.tablewrap{overflow:visible;margin:12px 0 18px}table{min-width:0;width:100%;border-collapse:collapse}td,th{padding:7px 5px;border-bottom:1px solid #ddd}th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-brand{display:flex!important;align-items:center;justify-content:space-between;gap:22px;border-bottom:3px solid #222;padding:0 0 12px;margin:0 0 20px}.print-brand img{width:250px;max-width:42%;height:auto;object-fit:contain}.print-title{flex:1;text-align:center}.print-brand .print-title h1{font-size:25px;font-style:italic;font-weight:800;margin:0;color:#222;white-space:nowrap}.print-brand .print-title p{font-size:17px;font-weight:800;margin:4px 0 0;color:#111}.invoice-meta{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 20px;font-size:14px;line-height:1.8}#pCustomer,#pAdmin{font-size:16px;font-weight:800;color:#111}.print-footer{display:block!important;margin-top:20px;border-top:1px solid #aaa;padding-top:12px;color:#333;font-size:11px;font-style:italic}.printonly#pPaymentBlock{font-size:12px;line-height:1.7;margin:12px 0}.printonly#pNotesBlock{font-size:12px;margin:12px 0 0}
 }
 .print-brand,.printonly,.print-footer{display:none}
-.print-ready-stamp{display:none!important}
+.print-ready-stamp,#quotePage #pReadyStamp[hidden],#quotePage #pReadyStamp:not(.is-visible){display:none!important}
 @media print{
   #pNotesBlock{display:flex!important;align-items:center;justify-content:space-between;gap:14px;min-height:52px;margin:10px 0 0!important;break-inside:avoid;page-break-inside:avoid}
   .print-notes-text{flex:1;min-width:0;overflow-wrap:anywhere}
@@ -54,7 +54,7 @@ body.screenshot-mode .screenshot-tools #screenshotModeBtn{background:#16845b;col
  #quotePage .totalrow.big strong{color:#b91c1c}
  #quotePage .print-footer{border-top:2px solid #d71920}
  #quotePage #pNotesBlock{display:flex!important;align-items:center;gap:16px;min-height:0}
- #quotePage .print-ready-stamp.is-visible{display:block!important;flex:0 0 240px;width:240px;height:auto;padding:0;border:0;background:none!important;transform:none}
+ #quotePage .print-ready-stamp.is-visible:not([hidden]){display:block!important;flex:0 0 240px;width:240px;height:auto;padding:0;border:0;background:none!important;transform:none}
  #quotePage .print-ready-stamp svg{display:block;width:100%;height:auto}
  #quotePage .summaryhead .status{color:#334155;background:none;border:0}
 }
@@ -108,7 +108,7 @@ body.screenshot-mode .screenshot-tools #screenshotModeBtn{background:#16845b;col
 </div></div>
 </div>
 <div class="printonly invoice-meta"><div><b>Customer:</b> <span id="pCustomer"></span><br><b>Admin:</b> <span id="pAdmin"></span></div><div><b>No. Estimasi:</b> <span id="pNo"></span><br><b>Tanggal:</b> <span id="pDate"></span><br><b>Berlaku sampai:</b> <span id="pValid"></span></div></div>
-<div id="pPaymentBlock" class="printonly" style="margin:10px 0"><b>Status pembayaran:</b> <span id="pPaymentStatus"></span><br><b>Jumlah dibayarkan:</b> <span id="pPaidAmount"></span> (<span id="pPaidPercent"></span>)</div><div id="pNotesBlock" class="printonly" style="margin:10px 0"><div class="print-notes-text"><b>Catatan / spesifikasi:</b> <span id="pNotes"></span></div><div id="pReadyStamp" class="print-ready-stamp printonly" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 124" width="300" height="124" role="img" aria-labelledby="pStampTitle"><title id="pStampTitle">Status pembayaran</title><rect x="3" y="3" width="294" height="118" rx="10" fill="#fff" stroke="#16845b" stroke-width="4"/><rect x="10" y="10" width="280" height="104" rx="6" fill="none" stroke="#16845b" stroke-width="1.5"/><path d="M137 24l9 9 17-17" fill="none" stroke="#16845b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text id="pStampMain" x="150" y="73" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="44" fill="#16845b">LUNAS</text><text id="pStampSub" x="150" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#16845b">PEMBAYARAN DITERIMA</text></svg></div></div>
+<div id="pPaymentBlock" class="printonly" style="margin:10px 0"><b>Status pembayaran:</b> <span id="pPaymentStatus"></span><br><b>Jumlah dibayarkan:</b> <span id="pPaidAmount"></span> (<span id="pPaidPercent"></span>)</div><div id="pNotesBlock" class="printonly" style="margin:10px 0"><div class="print-notes-text"><b>Catatan / spesifikasi:</b> <span id="pNotes"></span></div><div id="pReadyStamp" class="print-ready-stamp" hidden aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 124" width="300" height="124" role="img" aria-labelledby="pStampTitle"><title id="pStampTitle">Status pembayaran</title><rect x="3" y="3" width="294" height="118" rx="10" fill="#fff" stroke="#16845b" stroke-width="4"/><rect x="10" y="10" width="280" height="104" rx="6" fill="none" stroke="#16845b" stroke-width="1.5"/><path d="M137 24l9 9 17-17" fill="none" stroke="#16845b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text id="pStampMain" x="150" y="73" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="44" fill="#16845b">LUNAS</text><text id="pStampSub" x="150" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#16845b">PEMBAYARAN DITERIMA</text></svg></div></div>
 <div class="printonly tablewrap"><table style="min-width:0"><thead><tr><th>No.</th><th>Produk / jasa</th><th>Qty</th><th>Satuan</th><th>Harga satuan</th><th class="num">Total</th></tr></thead><tbody id="printItems"></tbody></table></div>
 <div class="print-footer" id="pDocumentFooter">Terima kasih telah mempercayakan kebutuhan cetak Anda kepada Printex. Dokumen ini merupakan estimasi sementara dan bukan bukti pembayaran.</div>
 </section>
@@ -325,7 +325,8 @@ async function renderEstimatePNG(){
         #quotePage .totalrow[style*="display: none"],#quotePage .totalrow[style*="display:none"]{display:none!important}
         #quotePage #pNotesBlock{display:flex!important;align-items:center!important;gap:18px!important}
         #quotePage .print-notes-text{flex:1;min-width:0;overflow-wrap:anywhere}
-        #quotePage .print-ready-stamp.is-visible{display:block!important;flex:0 0 300px!important;width:300px!important;height:auto!important;padding:0!important;border:0!important;background:none!important}
+        #quotePage #pReadyStamp[hidden],#quotePage #pReadyStamp:not(.is-visible){display:none!important}
+        #quotePage .print-ready-stamp.is-visible:not([hidden]){display:block!important;flex:0 0 300px!important;width:300px!important;height:auto!important;padding:0!important;border:0!important;background:none!important}
         #quotePage .print-ready-stamp svg{display:block;width:100%;height:auto}
         #quotePage .summaryhead .status{color:#334155!important;background:none!important;border:0!important}
       `;
@@ -336,12 +337,14 @@ async function renderEstimatePNG(){
         // Samakan urutan PNG dengan invoice cetak yang diinginkan:
         // rincian + tabel dahulu, ringkasan dan total di bagian bawah.
         const summary=clone.querySelector('.summary');
-        const footer=clone.querySelector('.print-footer');
-        if(summary && footer){
+        if(summary){
           summary.style.marginTop='22px';
           summary.style.breakInside='avoid';
-          footer.parentNode.insertBefore(summary,clone.querySelector('#pPaymentBlock')||footer);
         }
+        const moving=[clone.querySelector('.invoice-meta'),clone.querySelector('.printonly.tablewrap:has(tbody#printItems)'),summary,clone.querySelector('#pPaymentBlock'),clone.querySelector('#pNotesBlock'),clone.querySelector('.print-footer')].filter(Boolean);
+        moving.forEach(el=>clone.appendChild(el));
+        const stamp=clone.querySelector('#pReadyStamp');
+        if(stamp&&(stamp.hidden||!stamp.classList.contains('is-visible')))stamp.remove();
       }
     }
   });
@@ -442,7 +445,7 @@ function syncPrint(){
  setText('pPaidAmount',rupiah(paid));
  setText('pPaidPercent',full?(excess>0?'Total tagihan '+rupiah(total)+' · Sisa deposit '+rupiah(excess):'100% — sesuai total tagihan'):pct.toFixed(1).replace('.',',')+'%');
  const stamp=document.getElementById('pReadyStamp');
- if(stamp){stamp.classList.toggle('is-visible',ready);stamp.setAttribute('aria-hidden',ready?'false':'true');}
+ if(stamp){stamp.hidden=!ready;stamp.classList.toggle('is-visible',ready);stamp.setAttribute('aria-hidden',ready?'false':'true');}
  setText('pStampMain',full?(exact?'DIBAYAR':'LUNAS'):'DP ≥50%');
  setText('pStampSub',full?(exact?'SESUAI ESTIMASI':'PEMBAYARAN DITERIMA'):'SIAP CETAK');
  setText('pStampTitle',full?statusText:'DP minimal 50 persen, siap cetak');
